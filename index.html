@@ -2629,7 +2629,7 @@ body.light .c-pp { --metal: #6f7988; } body.light .c-pl { --metal: #66779f; } bo
 <h2><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10.5l-5.8 2.1L12 18l-2.2-5.4L4 10.5l5.8-2.1L12 3z"/><circle cx="18.5" cy="18" r="1.2"/></svg></span>Características e talentos</h2>
 <div id="featList" class="item-list"></div>
 <button class="add-btn" id="addFeatBtn">+ Adicionar característica</button>
-<div class="catalog-row"><button type="button" class="s-btn" id="openFeatsBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10.5l-5.8 2.1L12 18l-2.2-5.4L4 10.5l5.8-2.1L12 3z"/><circle cx="18.5" cy="18" r="1.2"/></svg>Talentos do livro (42)</button></div>
+<div class="catalog-row"><button type="button" class="s-btn" id="openFeatsBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10.5l-5.8 2.1L12 18l-2.2-5.4L4 10.5l5.8-2.1L12 3z"/><circle cx="18.5" cy="18" r="1.2"/></svg>Talentos e infusões do livro</button></div>
 
 <h2><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1z"/><path d="M8 9h8"/><path d="M8 12.5h5"/><circle cx="15.5" cy="15.5" r="1.6"/></svg></span>Proficiências e idiomas</h2>
 <div class="desc-field"><label class="sub" for="profArmor">Armaduras</label><input type="text" id="profArmor" data-k="profArmor" placeholder="ex: armaduras leves"></div>
@@ -3005,7 +3005,7 @@ body.light .c-pp { --metal: #6f7988; } body.light .c-pl { --metal: #66779f; } bo
     <div class="sp-filters">
       <select id="spellFilterCls" aria-label="Filtrar por classe">
         <option value="">Todas as classes</option>
-        <option value="Bardo">Bardo</option><option value="Bruxo">Bruxo</option><option value="Clérigo">Clérigo</option>
+        <option value="Artífice">Artífice</option><option value="Bardo">Bardo</option><option value="Bruxo">Bruxo</option><option value="Clérigo">Clérigo</option>
         <option value="Druida">Druida</option><option value="Feiticeiro">Feiticeiro</option><option value="Mago">Mago</option>
         <option value="Paladino">Paladino</option><option value="Patrulheiro">Patrulheiro</option>
       </select>
@@ -3030,7 +3030,7 @@ body.light .c-pp { --metal: #6f7988; } body.light .c-pl { --metal: #66779f; } bo
       <span id="spellFilterHint"></span>
       <span id="spellCatalogCount"></span>
     </div>
-    <div class="cat-srd">Metadados factuais via magias5e (sem cópia do texto do livro).</div>
+    <div class="cat-srd">Livro do Jogador, Tasha e Xanathar. Resumos curtos próprios, sem cópia do texto dos livros.</div>
   </div>
 </div>
 <script>
@@ -3130,7 +3130,61 @@ const RACE_DATA={
   'Meio-Elfo':{speed:'9 m',size:'Médio',asi:'CAR +2, +1 em 2 à escolha',dark:'18 m',langs:'Comum, Élfico, +1 idioma',traits:'Visão no escuro 18 m; Ancestral Feérico; Versatilidade em Perícia (2 perícias à escolha).'},
   'Meio-Orc':{speed:'9 m',size:'Médio',asi:'FOR +2, CON +1',dark:'18 m',langs:'Comum, Orc',traits:'Visão no escuro 18 m; Ameaçador (Intimidação); Resistência Implacável (fica com 1 PV 1×/descanso longo); Ataques Selvagens.'},
   'Tiefling':{speed:'9 m',size:'Médio',asi:'INT +1, CAR +2',dark:'18 m',langs:'Comum, Infernal',traits:'Visão no escuro 18 m; Resistência Infernal (fogo); Legado Infernal (Taumaturgia, Repreensão Infernal nv 3, Escuridão nv 5).'},
-  'Tabaxi':{speed:'9 m',size:'Médio',asi:'DES +2, CAR +1 (ou +2/+1 livre no MPMM)',dark:'18 m',langs:'Comum, +1 idioma',traits:'Visão no escuro 18 m; Agilidade Felina (dobra deslocamento no turno, recarrega parado); Garras de Gato (escalada 9 m / 1d6 cortante MPMM ou 6 m / 1d4 VGtM); Talento Felino (Percepção e Furtividade).'}
+  'Tabaxi':{book:1,speed:'9 m',size:'Médio',asi:'DES +2, CAR +1 (ou +2/+1 livre no MPMM)',dark:'18 m',langs:'Comum, +1 idioma',traits:'Visão no escuro 18 m; Agilidade Felina (dobra deslocamento no turno, recarrega parado); Garras de Gato (escalada 9 m / 1d6 cortante MPMM ou 6 m / 1d4 VGtM); Talento Felino (Percepção e Furtividade).'},
+  // book: fora do Livro do Jogador (Volo, Mordenkainen, Tasha, Eberron e outros), na versão clássica, com resumos próprios
+  'Linhagem Personalizada':{book:1,speed:'9 m',size:'Pequeno ou Médio',asi:'+2 em 1 à escolha',dark:'',langs:'Comum, +1 idioma',traits:'1 talento à escolha; Visão no escuro 18 m ou 1 perícia à escolha.'},
+  'Aarakocra':{book:1,speed:'7,5 m',size:'Médio',asi:'DES +2, SAB +1',dark:'',langs:'Comum, Aarakocra, Auran',traits:'Voo 15 m (sem armadura média ou pesada); Garras (1d4 cortante).'},
+  'Aasimar Protetor':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, SAB +1',dark:'18 m',langs:'Comum, Celestial',traits:'Visão no escuro 18 m; Resistência a necrótico e radiante; Mãos Curativas (cura igual ao nível, 1×/descanso longo); truque Luz; Alma Radiante nv 3 (1 min, 1×/descanso longo: voo 9 m e + nível de dano radiante 1×/turno).'},
+  'Aasimar Flagelo':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, CON +1',dark:'18 m',langs:'Comum, Celestial',traits:'Visão no escuro 18 m; Resistência a necrótico e radiante; Mãos Curativas (cura igual ao nível, 1×/descanso longo); truque Luz; Consumição Radiante nv 3 (1 min, 1×/descanso longo: metade do nível de dano radiante em você e em todos a 3 m, e + nível de dano 1×/turno).'},
+  'Aasimar Caído':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, FOR +1',dark:'18 m',langs:'Comum, Celestial',traits:'Visão no escuro 18 m; Resistência a necrótico e radiante; Mãos Curativas (cura igual ao nível, 1×/descanso longo); truque Luz; Mortalha Necrótica nv 3 (1 min, 1×/descanso longo: CAR ou amedrontados a 3 m, e + nível de dano necrótico 1×/turno).'},
+  'Bugbear':{book:1,speed:'9 m',size:'Médio',asi:'FOR +2, DES +1',dark:'18 m',langs:'Comum, Goblin',traits:'Visão no escuro 18 m; Braços Longos (+1,5 m de alcance no seu turno); Porte Poderoso; Sorrateiro (Furtividade); Ataque Surpresa (+2d6 em quem estiver surpreso, 1×/combate).'},
+  'Centauro':{book:1,speed:'12 m',size:'Médio',asi:'FOR +2, SAB +1',dark:'',langs:'Comum, Silvestre',traits:'Conta como fada; Investida (após 9 m em linha reta, casco como ação bônus); Cascos (1d4 contundente); Constituição Equina (carga maior, escala devagar); 1 perícia entre Lidar com Animais, Medicina, Natureza e Sobrevivência.'},
+  'Changeling':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, +1 em 1 à escolha',dark:'',langs:'Comum, +2 idiomas',traits:'Mudar de Aparência (ação, à vontade); 2 perícias entre Enganação, Intimidação, Intuição e Persuasão.'},
+  'Corujídeo':{book:1,speed:'9 m',size:'Pequeno ou Médio',asi:'+2 e +1, ou +1 em 3',dark:'36 m',langs:'Comum, +1 idioma',traits:'Visão no escuro 36 m; Voo igual ao deslocamento (sem armadura média ou pesada); Penas Silenciosas (Furtividade).'},
+  'Dhampir':{book:1,speed:'10,5 m',size:'Pequeno ou Médio',asi:'+2 e +1, ou +1 em 3',dark:'18 m',langs:'Comum, +1 idioma',traits:'Visão no escuro 18 m; Não precisa respirar; escalada igual ao deslocamento (tetos no nv 3); Mordida Vampírica (1d4 perfurante com CON, cura ou bônus em um teste, prof. vezes/descanso longo); 2 perícias ou as da raça anterior.'},
+  'Duergar':{book:1,speed:'7,5 m',size:'Médio',asi:'CON +2, FOR +1',dark:'36 m',langs:'Comum, Anão, Subcomum',traits:'Visão no escuro 36 m; Resiliência Anã (veneno); vantagem vs. ilusões, enfeitiçar e paralisar; Treinamento de Combate Anão; Aumentar em si nv 3 e Invisibilidade nv 5 (1×/descanso longo cada); Sensibilidade à Luz Solar.'},
+  'Eladrin':{book:1,speed:'9 m',size:'Médio',asi:'DES +2, CAR +1',dark:'18 m',langs:'Comum, Élfico',traits:'Visão no escuro 18 m; Sentidos Aguçados (Percepção); Ancestral Feérico; Transe (4h); Passo Feérico (ação bônus, teleporte 9 m, 1×/descanso curto) com efeito da estação a partir do nv 3.'},
+  'Elfo do Mar':{book:1,speed:'9 m',size:'Médio',asi:'DES +2, CON +1',dark:'18 m',langs:'Comum, Élfico, Aquan',traits:'Visão no escuro 18 m; Natação 9 m e respira na água; Sentidos Aguçados (Percepção); Ancestral Feérico; Transe (4h); Amigo do Mar (fala com bestas aquáticas); lança, tridente, besta leve e rede.'},
+  'Shadar-kai':{book:1,speed:'9 m',size:'Médio',asi:'DES +2, CON +1',dark:'18 m',langs:'Comum, Élfico',traits:'Visão no escuro 18 m; Resistência a necrótico; Bênção da Rainha Corvo (ação bônus, teleporte 9 m, 1×/descanso longo; no nv 3, resistência a todo dano até seu próximo turno); Sentidos Aguçados; Ancestral Feérico; Transe (4h).'},
+  'Fada':{book:1,speed:'9 m',size:'Pequeno',asi:'+2 e +1, ou +1 em 3',dark:'',langs:'Comum, +1 idioma',traits:'Conta como fada; Voo igual ao deslocamento (sem armadura média ou pesada); Druidismo, Fogo das Fadas nv 3 e Aumentar/Reduzir nv 5.'},
+  'Firbolg':{book:1,speed:'9 m',size:'Médio',asi:'SAB +2, FOR +1',dark:'',langs:'Comum, Élfico, Gigante',traits:'Detectar Magia e Disfarçar-se (1×/descanso curto cada); Passo Oculto (ação bônus, invisível até seu próximo turno, 1×/descanso curto); Porte Poderoso; Fala com Feras e Folhas.'},
+  'Forjado Bélico':{book:1,speed:'9 m',size:'Médio',asi:'CON +2, +1 em 1 à escolha',dark:'',langs:'Comum, +1 idioma',traits:'+1 na CA; Resiliência Construída (vantagem e resistência vs. veneno, imune a doença, não come, bebe, respira nem dorme); Descanso de Sentinela (6h); armadura integrada; 1 perícia e 1 ferramenta.'},
+  'Genasi da Água':{book:1,speed:'9 m',size:'Médio',asi:'CON +2, SAB +1',dark:'',langs:'Comum, Primordial',traits:'Natação 9 m e respira na água; Resistência a ácido; Moldar Água; Criar ou Destruir Água nv 3 (1×/descanso longo, CON).'},
+  'Genasi da Terra':{book:1,speed:'9 m',size:'Médio',asi:'CON +2, FOR +1',dark:'',langs:'Comum, Primordial',traits:'Andar na Terra (ignora terreno difícil de terra e pedra); Passos sem Pegadas (1×/descanso longo, CON).'},
+  'Genasi do Ar':{book:1,speed:'9 m',size:'Médio',asi:'CON +2, DES +1',dark:'',langs:'Comum, Primordial',traits:'Fôlego Infinito (prende a respiração); Levitação (1×/descanso longo, CON).'},
+  'Genasi do Fogo':{book:1,speed:'9 m',size:'Médio',asi:'CON +2, INT +1',dark:'18 m',langs:'Comum, Primordial',traits:'Visão no escuro 18 m; Resistência a fogo; Criar Chamas; Mãos Flamejantes nv 3 (1×/descanso longo, CON).'},
+  'Githyanki':{book:1,speed:'9 m',size:'Médio',asi:'FOR +2, INT +1',dark:'',langs:'Comum, Gith, +1 idioma',traits:'1 perícia ou ferramenta; armaduras leves e médias, espadas curtas, longas e grandes; Mãos Mágicas invisível, Salto nv 3 e Passo Nebuloso nv 5 (1×/descanso longo cada, INT).'},
+  'Githzerai':{book:1,speed:'9 m',size:'Médio',asi:'SAB +2, INT +1',dark:'',langs:'Comum, Gith',traits:'Disciplina Mental (vantagem vs. enfeitiçado e amedrontado); Mãos Mágicas invisível, Escudo Arcano nv 3 e Detectar Pensamentos nv 5 (1×/descanso longo cada, SAB).'},
+  'Gnomo das Profundezas':{book:1,speed:'7,5 m',size:'Pequeno',asi:'INT +2, DES +1',dark:'36 m',langs:'Comum, Gnômico, Subcomum',traits:'Visão no escuro superior 36 m; Esperteza Gnômica; Camuflagem na Pedra (vantagem em Furtividade em terreno rochoso).'},
+  'Goblin':{book:1,speed:'9 m',size:'Pequeno',asi:'DES +2, CON +1',dark:'18 m',langs:'Comum, Goblin',traits:'Visão no escuro 18 m; Fúria dos Pequenos (+ nível de dano em alvo maior, 1×/descanso curto); Fuga Ágil (Desengajar ou Esconder-se como ação bônus).'},
+  'Golias':{book:1,speed:'9 m',size:'Médio',asi:'FOR +2, CON +1',dark:'',langs:'Comum, Gigante',traits:'Atleta Nato (Atletismo); Resistência da Pedra (reação reduz 1d12 + CON de dano, 1×/descanso curto); Porte Poderoso; Nascido na Montanha (resistência a frio).'},
+  'Halfling Fantasma':{book:1,speed:'7,5 m',size:'Pequeno',asi:'DES +2, SAB +1',dark:'',langs:'Comum, Halfling',traits:'Sortudo; Bravura; Agilidade Halfling; Fala Silenciosa (telepatia 9 m com uma criatura).'},
+  'Harengon':{book:1,speed:'9 m',size:'Pequeno ou Médio',asi:'+2 e +1, ou +1 em 3',dark:'',langs:'Comum, +1 idioma',traits:'Soma prof. na iniciativa; Sentidos Leporinos (Percepção); Pés de Sorte (reação, +1d4 em salvaguarda de DES que falhou); Salto de Coelho (ação bônus, prof. vezes/descanso longo).'},
+  'Hobgoblin':{book:1,speed:'9 m',size:'Médio',asi:'CON +2, INT +1',dark:'18 m',langs:'Comum, Goblin',traits:'Visão no escuro 18 m; 2 armas marciais e armaduras leves; Salvar as Aparências (soma 1 por aliado à vista, até +5, em rolagem que falhou, 1×/descanso curto).'},
+  'Kalashtar':{book:1,speed:'9 m',size:'Médio',asi:'SAB +2, CAR +1',dark:'',langs:'Comum, Quori, +1 idioma',traits:'Mente Dupla (vantagem em salvaguardas de SAB); Disciplina Mental (resistência a psíquico); Elo Mental (telepatia a 3 m × nível); não sonha.'},
+  'Kenku':{book:1,speed:'9 m',size:'Médio',asi:'DES +2, SAB +1',dark:'',langs:'Comum, Auran',traits:'Falsificação Hábil; 2 perícias entre Acrobacia, Enganação, Furtividade e Prestidigitação; Mímica (só fala imitando sons).'},
+  'Kobold':{book:1,speed:'9 m',size:'Pequeno',asi:'DES +2',dark:'18 m',langs:'Comum, Dracônico',traits:'Visão no escuro 18 m; Táticas de Matilha (vantagem com aliado a 1,5 m do alvo); Rastejar e Suplicar (ação, aliados com vantagem, 1×/descanso curto); Sensibilidade à Luz Solar.'},
+  'Leonino':{book:1,speed:'10,5 m',size:'Médio',asi:'CON +2, FOR +1',dark:'18 m',langs:'Comum, Leonino',traits:'Visão no escuro 18 m; Garras (1d4 cortante); 1 perícia entre Atletismo, Intimidação, Percepção e Sobrevivência; Rugido Intimidador (ação bônus, SAB ou amedrontados a 3 m, 1×/descanso curto).'},
+  'Loxodonte':{book:1,speed:'9 m',size:'Médio',asi:'CON +2, SAB +1',dark:'',langs:'Comum, Loxodonte',traits:'CA 12 + CON sem armadura; Porte Poderoso; Serenidade (vantagem vs. enfeitiçado e amedrontado); Tromba; Faro Aguçado.'},
+  'Minotauro':{book:1,speed:'9 m',size:'Médio',asi:'FOR +2, CON +1',dark:'',langs:'Comum, Minotauro',traits:'Chifres (1d6 perfurante); Investida com Chifres (após Disparar 6 m, ataque bônus); Martelar (empurrão como ação bônus); Presença Imponente (Intimidação ou Persuasão).'},
+  'Orc':{book:1,speed:'9 m',size:'Médio',asi:'FOR +2, CON +1',dark:'18 m',langs:'Comum, Orc',traits:'Visão no escuro 18 m; Agressivo (ação bônus, avança até o inimigo); Porte Poderoso; 2 perícias entre Intimidação, Intuição, Lidar com Animais, Medicina, Natureza, Percepção e Sobrevivência.'},
+  'Povo Lagarto':{book:1,speed:'9 m',size:'Médio',asi:'CON +2, SAB +1',dark:'',langs:'Comum, Dracônico',traits:'Natação 9 m, prende a respiração 15 min; Mordida (1d6 perfurante); CA 13 + DES sem armadura; Artesão Engenhoso; 2 perícias da natureza; Mandíbula Faminta (ação bônus, mordida e CON de PV temporários, 1×/descanso curto).'},
+  'Sátiro':{book:1,speed:'10,5 m',size:'Médio',asi:'CAR +2, DES +1',dark:'',langs:'Comum, Silvestre',traits:'Conta como fada; Resistência à Magia (vantagem em salvaguardas vs. magia); Cabeçada (1d4 contundente); Saltos Alegres (+1d8 no salto); Atuação, Persuasão e 1 instrumento.'},
+  'Shifter (Pele de Fera)':{book:1,speed:'9 m',size:'Médio',asi:'CON +2, FOR +1',dark:'18 m',langs:'Comum',traits:'Visão no escuro 18 m; Atletismo; Transformação (ação bônus, 1 min, nível + CON de PV temporários, 1×/descanso curto): mais 1d6 PV temporários e +1 na CA.'},
+  'Shifter (Presa Longa)':{book:1,speed:'9 m',size:'Médio',asi:'FOR +2, DES +1',dark:'18 m',langs:'Comum',traits:'Visão no escuro 18 m; Intimidação; Transformação (ação bônus, 1 min, nível + CON de PV temporários, 1×/descanso curto): mordida bônus de 1d6 perfurante.'},
+  'Shifter (Passo Ligeiro)':{book:1,speed:'9 m',size:'Médio',asi:'DES +2, CAR +1',dark:'18 m',langs:'Comum',traits:'Visão no escuro 18 m; Acrobacia; Transformação (ação bônus, 1 min, nível + CON de PV temporários, 1×/descanso curto): +3 m de deslocamento e recuo de 3 m com a reação.'},
+  'Shifter (Caçada Selvagem)':{book:1,speed:'9 m',size:'Médio',asi:'SAB +2, DES +1',dark:'18 m',langs:'Comum',traits:'Visão no escuro 18 m; Sobrevivência; Transformação (ação bônus, 1 min, nível + CON de PV temporários, 1×/descanso curto): vantagem em testes de SAB e ninguém a 9 m ataca você com vantagem.'},
+  'Tiefling (Baalzebul)':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, INT +1',dark:'18 m',langs:'Comum, Infernal',traits:'Visão no escuro 18 m; Resistência Infernal (fogo); Taumaturgia, Raio Adoecente nv 3, Coroa da Loucura nv 5.'},
+  'Tiefling (Dispater)':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, DES +1',dark:'18 m',langs:'Comum, Infernal',traits:'Visão no escuro 18 m; Resistência Infernal (fogo); Taumaturgia, Disfarçar-se nv 3, Detectar Pensamentos nv 5.'},
+  'Tiefling (Fierna)':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, SAB +1',dark:'18 m',langs:'Comum, Infernal',traits:'Visão no escuro 18 m; Resistência Infernal (fogo); Amizade, Enfeitiçar Pessoa nv 3, Sugestão nv 5.'},
+  'Tiefling (Glasya)':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, DES +1',dark:'18 m',langs:'Comum, Infernal',traits:'Visão no escuro 18 m; Resistência Infernal (fogo); Ilusão Menor, Disfarçar-se nv 3, Invisibilidade nv 5.'},
+  'Tiefling (Levistus)':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, CON +1',dark:'18 m',langs:'Comum, Infernal',traits:'Visão no escuro 18 m; Resistência Infernal (fogo); Raio de Gelo, Armadura de Agathys nv 3, Escuridão nv 5.'},
+  'Tiefling (Mammon)':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, INT +1',dark:'18 m',langs:'Comum, Infernal',traits:'Visão no escuro 18 m; Resistência Infernal (fogo); Mãos Mágicas, Disco Flutuante de Tenser nv 3, Tranca Arcana nv 5.'},
+  'Tiefling (Mefistófeles)':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, INT +1',dark:'18 m',langs:'Comum, Infernal',traits:'Visão no escuro 18 m; Resistência Infernal (fogo); Mãos Mágicas, Mãos Flamejantes nv 3, Lâmina Flamejante nv 5.'},
+  'Tiefling (Zariel)':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, FOR +1',dark:'18 m',langs:'Comum, Infernal',traits:'Visão no escuro 18 m; Resistência Infernal (fogo); Taumaturgia, Destruição Lancinante nv 3, Marca da Punição nv 5.'},
+  'Tortle':{book:1,speed:'9 m',size:'Médio',asi:'FOR +2, SAB +1',dark:'',langs:'Comum, Aquan',traits:'CA 17 fixa, sem usar armadura; Garras (1d4 cortante); prende a respiração 1 h; Defesa do Casco (ação, +4 na CA, deslocamento 0); Sobrevivência.'},
+  'Tritão':{book:1,speed:'9 m',size:'Médio',asi:'FOR +1, CON +1, CAR +1',dark:'18 m',langs:'Comum, Primordial',traits:'Visão no escuro 18 m; Natação 9 m e respira na água; Resistência a frio; Névoa Obscurecente, Lufada de Vento nv 3 e Muralha de Água nv 5 (1×/descanso longo cada, CAR); Emissário do Mar.'},
+  'Yuan-ti':{book:1,speed:'9 m',size:'Médio',asi:'CAR +2, INT +1',dark:'18 m',langs:'Comum, Abissal, Dracônico',traits:'Visão no escuro 18 m; Resistência à Magia (vantagem em salvaguardas vs. magia); imune a veneno e a envenenado; Rajada de Veneno, Amizade Animal (só cobras, à vontade) e Sugestão nv 3 (1×/descanso longo).'}
 };
 const ALIGNMENTS=['Leal e Bom','Neutro e Bom','Caótico e Bom','Leal e Neutro','Neutro','Caótico e Neutro','Leal e Mau','Neutro e Mau','Caótico e Mau'];
 
@@ -5088,7 +5142,7 @@ const NAME_LISTS={
   attackList:{kinds:['weapon'],all:'Ver na Lista de Armas',title:'Lista de Armas'},
   armorList:{kinds:['armor'],all:'Ver na Lista de Armaduras',title:'Lista de Armaduras'},
   itemList:{kinds:['gear','kit','potion','mount'],all:'Ver na Lista de Itens',title:'Lista de Itens'},
-  featList:{kinds:['__feat'],src:()=>featEntries(),all:'Ver na Lista de Talentos',title:'Lista de Talentos (42)'},
+  featList:{kinds:['__feat'],src:()=>featEntries(),all:'Ver na Lista de Talentos',title:'Talentos e infusões'},
   spellList:{kinds:['__spell'],src:()=>spellEntries(),all:'Ver na Lista de Magias',title:'Magias do livro'}
 };
 // Outros nomes comuns para o mesmo item
@@ -5109,7 +5163,12 @@ function typoDist(a,b){
    Sem "all" a lista é curta e aparece inteira no próprio campo. Nome livre sempre vale. */
 const plain=(names,ic)=>names.map(n=>Array.isArray(n)?{n:n[0],m:n[1]||'',al:n[2]||'',ic}:{n,ic});
 const CLASS_ALIASES={'Bruxo':'warlock','Feiticeiro':'sorcerer','Patrulheiro':'ranger guardiao','Ladino':'rogue ladrao','Mago':'wizard','Artífice':'artificer','Clérigo':'sacerdote'};
-const RACE_OTHER={'Elfo Negro (Drow)':'elfo drow','Draconato':'dragonborn','Halfling Pés-Leves':'pequenino','Halfling Robusto':'pequenino','Meio-Elfo':'meio elfo','Meio-Orc':'meio orc'};
+const RACE_OTHER={'Elfo Negro (Drow)':'elfo drow','Draconato':'dragonborn','Halfling Pés-Leves':'pequenino','Halfling Robusto':'pequenino','Meio-Elfo':'meio elfo','Meio-Orc':'meio orc',
+  'Linhagem Personalizada':'custom lineage origem','Aasimar Protetor':'protector','Aasimar Flagelo':'scourge','Aasimar Caído':'fallen','Bugbear':'bugurso','Centauro':'centaur','Changeling':'metamorfo cambiante',
+  'Corujídeo':'owlin coruja','Dhampir':'vampiro dampiro','Duergar':'anao cinzento','Eladrin':'elfo','Elfo do Mar':'sea elf aquatico','Shadar-kai':'elfo das sombras','Fada':'fairy','Forjado Bélico':'warforged construto',
+  'Genasi da Água':'water','Genasi da Terra':'earth','Genasi do Ar':'air','Genasi do Fogo':'fire','Gnomo das Profundezas':'deep gnome svirfneblin','Golias':'goliath','Halfling Fantasma':'ghostwise pequenino','Harengon':'coelho lebre',
+  'Leonino':'leonin leao','Loxodonte':'loxodon elefante','Minotauro':'minotaur','Povo Lagarto':'lizardfolk homem lagarto','Sátiro':'satyr','Tortle':'tartaruga','Tritão':'triton','Yuan-ti':'yuanti sangue puro cobra',
+  'Shifter (Pele de Fera)':'beasthide metamorfo','Shifter (Presa Longa)':'longtooth metamorfo','Shifter (Passo Ligeiro)':'swiftstride metamorfo','Shifter (Caçada Selvagem)':'wildhunt metamorfo'};
 const classEntry=([n,hd])=>{const c=CLASS_DATA[n];return {n,ic:'sword',al:CLASS_ALIASES[n],m:hd+' · '+c.saves.join('/')+(c.spell?' · magia '+c.spell:'')};};
 // sk: perícias · tools: ferramentas certas · pick: o que se escolhe · eq: itens iniciais · po: ouro · vars: variantes
 // Só o Acólito está no SRD 5.1; dos outros há nome, regras e um resumo com palavras próprias.
@@ -5142,7 +5201,8 @@ const BACKGROUNDS=[
     eq:[['Insígnia de patente',1],['Troféu de um inimigo',1],['Conjunto de dados',1],['Roupas comuns',1],['Algibeira',1]],po:10}
 ];
 const LANGS=[['Comum'],['Anão'],['Élfico'],['Gigante'],['Gnômico'],['Goblin'],['Halfling'],['Orc'],['Abissal','Exótico'],['Celestial','Exótico'],['Dracônico','Exótico'],
-  ['Fala Profunda','Exótico','dialeto profundo'],['Infernal','Exótico'],['Primordial','Exótico'],['Silvestre','Exótico'],['Subcomum','Exótico','subterraneo'],
+  ['Fala Profunda','Exótico','dialeto profundo'],['Infernal','Exótico'],['Primordial','Exótico','aquan auran ignan terran'],['Silvestre','Exótico'],['Subcomum','Exótico','subterraneo'],
+  ['Aarakocra','Exótico'],['Gith','Exótico'],['Leonino','Exótico'],['Loxodonte','Exótico'],['Minotauro','Exótico'],['Quori','Exótico'],
   ['Druídico','Segredo dos druidas'],['Gíria de Ladrão','Segredo dos ladinos','jargao de ladrao']];
 const armorProfs=()=>plain([['Armaduras leves','','leves'],['Armaduras médias','','medias'],['Armaduras pesadas','','pesadas'],['Todas as armaduras','','todas'],['Escudos','','escudo']],'shield');
 const weaponProfs=()=>plain([['Armas simples','Todas as simples','simples'],['Armas marciais','Todas as marciais','marciais']],'sword').map(e=>({...e,cat:'Grupos'}))
@@ -5152,7 +5212,7 @@ const FIELD_LISTS={
   charClass:{src:()=>DND_CLASSES.map(classEntry),all:'Ver na Lista de Classes',title:'Lista de Classes',seg:true},
   subclass:{src:()=>subclassEntries(),all:'Ver na Lista de Subclasses',title:'Lista de Subclasses'},
   spellClass:{src:()=>DND_CLASSES.filter(c=>CLASS_DATA[c[0]].spell).map(classEntry),all:'Ver na Lista de Classes',title:'Classes que conjuram',seg:true},
-  race:{src:()=>Object.keys(RACE_DATA).map(n=>({n,ic:'journal',al:RACE_OTHER[n],m:RACE_DATA[n].asi+' · '+RACE_DATA[n].speed})),all:'Ver na Lista de Raças',title:'Lista de Raças'},
+  race:{src:()=>Object.keys(RACE_DATA).map(n=>({n,ic:'journal',al:RACE_OTHER[n],cat:RACE_DATA[n].book?'Outros livros':'Livro do Jogador',m:RACE_DATA[n].asi+' · '+RACE_DATA[n].speed})),all:'Ver na Lista de Raças',title:'Lista de Raças'},
   background:{src:()=>BACKGROUNDS.map(b=>({n:b.n,ic:'journal',al:(b.vars||[]).join(' '),m:b.sk.map(k=>(SKILLS.find(x=>x[0]===k)||[,k])[1]).join(', ')})),all:'Ver na Lista de Antecedentes',title:'Lista de Antecedentes'},
   alignment:{src:()=>plain(ALIGNMENTS,'scale')},
   languages:{src:()=>plain(LANGS,'journal'),all:'Ver na Lista de Idiomas',title:'Lista de Idiomas',multi:true},
@@ -5164,7 +5224,7 @@ const FIELD_LISTS={
 const CARD_FIELDS={
   attackList:{'f-dtype':{src:()=>plain([['cortante'],['perfurante'],['contundente','','concussao esmagamento'],['ácido'],['elétrico','','raio relampago'],['energético','','energia forca'],['fogo'],['frio','','gelido congelante'],['necrótico'],['psíquico'],['radiante'],['trovejante','','trovao'],['veneno']],'sword')}},
   weaponList:{'f-props':{src:()=>plain(['acuidade','alcance','arremesso','duas mãos','especial','leve','munição','pesada','recarga','versátil'],'sword'),multi:true}},
-  featList:{'f-src':{src:()=>plain(['Classe','Subclasse','Raça','Antecedente','Talento','Item mágico','Bênção'],'sparkles')}},
+  featList:{'f-src':{src:()=>plain(['Classe','Subclasse','Raça','Antecedente','Talento','Infusão','Item mágico','Bênção'],'sparkles')}},
   spellList:{
     'f-school':{src:()=>plain(['Abjuração','Adivinhação','Conjuração','Encantamento','Evocação','Ilusão','Necromancia','Transmutação'],'spellOrb')},
     'f-time':{src:()=>plain(['1 ação','1 ação bônus','1 reação','1 minuto','10 minutos','1 hora','8 horas','12 horas','24 horas'],'spellOrb')},
@@ -5303,7 +5363,7 @@ function fillCardFrom(card,e){
   const livroFeats=(window.LIVRO_5E&&window.LIVRO_5E.feats)||[];
   const livroSubs=(window.LIVRO_5E&&window.LIVRO_5E.subclasses)||[];
   const livroSpells=(window.LIVRO_5E&&window.LIVRO_5E.spells)||[];
-  const known=t=>!t||ITEM_CATALOG.some(x=>x.d===t||x.props===t)||livroFeats.some(x=>x.d===t||(x.pre?'Pré-requisito: '+x.pre+'\n':'')+x.d===t)||livroSubs.some(s=>s.feats.some(f=>f.d===t))||livroSpells.some(s=>spellDescNote(s)===t||spellTagsNote(s)===t);
+  const known=t=>!t||ITEM_CATALOG.some(x=>x.d===t||x.props===t)||livroFeats.concat(infusionEntries()).some(x=>x.d===t||(x.pre?'Pré-requisito: '+x.pre+'\n':'')+x.d===t)||livroSubs.some(s=>s.feats.some(f=>f.d===t))||livroSpells.some(s=>spellDescNote(s)===t||spellTagsNote(s)===t);
   const store=val(card,'store'),uid=val(card,'uid');
   let fresh;
   if(list.id==='attackList'){
@@ -5317,7 +5377,7 @@ function fillCardFrom(card,e){
   }else if(list.id==='featList'){
     const oldCost=val(card,'cost').trim(),oldSrc=val(card,'src').trim();
     const bookDesc=(e.pre?'Pré-requisito: '+e.pre+'\n':'')+(e.d||'');
-    const d={name:e.n,cost:oldCost&&oldCost!==e.pre?oldCost:'',src:oldSrc||'Talento',desc:known(old)?bookDesc:old};
+    const d={name:e.n,cost:oldCost&&oldCost!==e.pre?oldCost:'',src:oldSrc||e.src||'Talento',desc:known(old)?bookDesc:old};
     fresh=makeCollCard({data:d,bodyHTML:featBodyHTML(d)});
   }else if(list.id==='spellList'){
     const sp=e.raw||e;
@@ -6050,10 +6110,15 @@ const RACE_ALIASES={
   'drow':'Elfo Negro (Drow)',
   'elfo negro':'Elfo Negro (Drow)',
   'humano variante':'Humano (Variante)',
-  'anao':'__generic:Anão da Colina, Anão da Montanha',
-  'elfo':'__generic:Alto Elfo, Elfo da Floresta, Elfo Negro (Drow)',
-  'halfling':'__generic:Halfling Pés-Leves, Halfling Robusto',
-  'gnomo':'__generic:Gnomo da Floresta, Gnomo das Rochas'
+  'anao':'__generic:Anão da Colina, Anão da Montanha, Duergar',
+  'elfo':'__generic:Alto Elfo, Elfo da Floresta, Elfo Negro (Drow), Eladrin, Elfo do Mar, Shadar-kai',
+  'halfling':'__generic:Halfling Pés-Leves, Halfling Robusto, Halfling Fantasma',
+  'gnomo':'__generic:Gnomo da Floresta, Gnomo das Rochas, Gnomo das Profundezas',
+  'aasimar':'__generic:Aasimar Protetor, Aasimar Flagelo, Aasimar Caído',
+  'genasi':'__generic:Genasi da Água, Genasi da Terra, Genasi do Ar, Genasi do Fogo',
+  'shifter':'__generic:Shifter (Pele de Fera), Shifter (Presa Longa), Shifter (Passo Ligeiro), Shifter (Caçada Selvagem)',
+  'warforged':'Forjado Bélico','goliath':'Golias','lizardfolk':'Povo Lagarto','homem lagarto':'Povo Lagarto','owlin':'Corujídeo','triton':'Tritão','satyr':'Sátiro',
+  'leonin':'Leonino','loxodon':'Loxodonte','svirfneblin':'Gnomo das Profundezas','minotaur':'Minotauro','centaur':'Centauro'
 };
 function findClassEntry(raw){
   const t=foldText(raw||'').trim();if(!t)return null;
@@ -6079,7 +6144,8 @@ function findRaceEntry(raw){
     if(target.startsWith('__generic:'))return {generic:true,label:raw.trim(),options:target.slice(10)};
     return {name:target,info:RACE_DATA[target]};
   }
-  const inc=keys.find(k=>norm.includes(clean(k)));
+  // Nomes de outros livros só valem como palavra inteira ("Orc" não pode achar "porco")
+  const inc=keys.find(k=>RACE_DATA[k].book?new RegExp('(?:^|[^a-z])'+clean(k)+'(?:$|[^a-z])').test(norm):norm.includes(clean(k)));
   if(inc)return {name:inc,info:RACE_DATA[inc]};
   const aInc=aliasKeys.find(a=>new RegExp('(?:^|[^a-z])'+clean(a)+'(?:$|[^a-z])').test(norm));
   if(aInc){
@@ -6165,18 +6231,23 @@ function subUnlockLv(cls){
   if(CLASS_DATA[cls])return 3;
   return 0;
 }
+// Livros além do Livro do Jogador: [nome curto, nome inteiro]
+const BOOKS={TCE:['Tasha','Caldeirão de Tasha'],XGE:['Xanathar','Guia de Xanathar']};
+const bookName=f=>BOOKS[f]?BOOKS[f][1]:'';
 function subclassEntries(){
   const all=(window.LIVRO_5E&&window.LIVRO_5E.subclasses)||[];
   const ce=findClassEntry($('charClass').value),lvl=charLevel();
   const list=all.filter(s=>(!ce||ce.multi||s.cls===ce.name)&&s.lv<=lvl);
-  return list.map(s=>({n:s.n,m:s.cls+' · nv '+s.lv+'+',al:s.al||'',ic:'sparkles'}));
+  return list.map(s=>({n:s.n,m:s.cls+' · nv '+s.lv+'+'+(BOOKS[s.f]?' · '+BOOKS[s.f][0]:''),al:s.al||'',ic:'sparkles'}));
 }
 function findSubclass(raw){
   const all=(window.LIVRO_5E&&window.LIVRO_5E.subclasses)||[];
   const t=foldText(raw||'').trim();if(!t||!all.length)return null;
   return all.find(s=>foldText(s.n)===t||String(s.al||'').split(/\s*[,;|]\s*/).filter(Boolean).some(a=>foldText(a)===t))||null;
 }
-$('subclass').addEventListener('focus',()=>loadLivro(ok=>{if(ok&&document.activeElement===$('subclass')&&!$('subclass').value.trim())openNameSug($('subclass'));}));
+// Se o jogador digitou enquanto o livro carregava, as sugestões aparecem assim que ele chega
+function bookSug(el){const was=el.value;loadLivro(ok=>{if(ok&&document.activeElement===el&&(!el.value.trim()||el.value!==was))openNameSug(el,!!el.value.trim());});}
+$('subclass').addEventListener('focus',()=>bookSug($('subclass')));
 $('subclass').addEventListener('input',refreshRefStrip);
 $('applySubBtn').addEventListener('click',()=>{
   const sub=findSubclass($('subclass').value);if(!sub)return;
@@ -6361,24 +6432,28 @@ function addFromCatalog(e){
   recalcAll();calcLoad();queueStorageRefresh();autoGrowAll();unsavedChanges=true;scheduleAutoSave();
   showToast('✓ '+e.n+' adicionado');
 }
+// Infusões de artífice ficam na mesma lista dos talentos e viram cartões em Características
+function infusionEntries(){
+  return ((window.LIVRO_5E&&window.LIVRO_5E.infusions)||[]).map(x=>({n:x.n,m:'Infusão · artífice nv '+x.lv+'+',al:x.al||'',d:x.d,pre:x.lv>2?'artífice nível '+x.lv:'',f:x.f,cat:'Infusões de artífice',src:'Infusão',ic:'flask'}));
+}
 function featEntries(){
   const all=(window.LIVRO_5E&&window.LIVRO_5E.feats)||[];
-  return all.map(x=>({n:x.n,m:x.pre?'Req.: '+x.pre:'',al:x.al||'',d:x.d,pre:x.pre,f:x.f,ic:'sparkles'}));
+  return all.map(x=>({n:x.n,m:x.pre?'Req.: '+x.pre:'',al:x.al||'',d:x.d,pre:x.pre,f:x.f,cat:bookName(x.f)||'Livro do Jogador',ic:'sparkles'})).concat(infusionEntries());
 }
 $('featList').addEventListener('focusin',e=>{
-  if(e.target.classList.contains('f-name'))loadLivro(ok=>{if(ok&&document.activeElement===e.target&&!e.target.value.trim())openNameSug(e.target);});
+  if(e.target.classList.contains('f-name'))bookSug(e.target);
 });
 $('openFeatsBtn').addEventListener('click',()=>{
   loadLivro(ok=>{
     if(!ok)return;
-    openPickList({cfg:{kinds:['__feat'],src:featEntries,title:'Lista de Talentos (42)'},onPick:e=>{
+    openPickList({cfg:{kinds:['__feat'],src:featEntries,title:'Talentos e infusões'},onPick:e=>{
       if(!e)return;
       const existing=Array.from(document.querySelectorAll('#featList .f-name')).some(x=>foldText(x.value)===foldText(e.n));
-      if(existing){showToast('O talento "'+e.n+'" já está na ficha.');return;}
-      const d={name:e.n,cost:'',src:'Talento',desc:(e.pre?'Pré-requisito: '+e.pre+'\n':'')+e.d};
+      if(existing){showToast('"'+e.n+'" já está na ficha.');return;}
+      const d={name:e.n,cost:'',src:e.src||'Talento',desc:(e.pre?'Pré-requisito: '+e.pre+'\n':'')+e.d};
       const c=makeCollCard({data:d,bodyHTML:featBodyHTML(d)});
       $('featList').appendChild(c);
-      bgDone([()=>{c.remove();}],'✓ Talento "'+e.n+'" adicionado');
+      bgDone([()=>{c.remove();}],'✓ '+(e.src||'Talento')+' "'+e.n+'" na ficha');
     }});
   });
 });
@@ -6395,7 +6470,7 @@ function spellDescNote(s){
 }
 function spellEntries(){
   const all=(window.LIVRO_5E&&window.LIVRO_5E.spells)||[];
-  return all.map(s=>({n:s.n,m:(s.lvl===0?'Truque':s.lvl+'º nv')+' · '+s.sch,raw:s,ic:'spellOrb'}));
+  return all.map(s=>({n:s.n,m:(s.lvl===0?'Truque':s.lvl+'º nv')+' · '+s.sch,al:s.al||'',raw:s,ic:'spellOrb'}));
 }
 function charMaxSpellLevel(clsName){
   const ce=findClassEntry(clsName||$('spellClass').value||$('charClass').value);
@@ -6431,16 +6506,16 @@ function renderSpellCatalog(){
   let approx=false;
   if(tokens.length){
     rows=pool.filter(s=>{
-      const hay=foldText(s.n+' '+s.sch+' '+s.rng+' '+s.time+' '+s.dur+' '+(s.d||''));
+      const hay=foldText(s.n+' '+(s.al||'')+' '+bookName(s.f)+' '+s.sch+' '+s.rng+' '+s.time+' '+s.dur+' '+(s.d||''));
       return tokens.every(t=>hay.includes(t));
     });
     if(!rows.length&&q.length>=3){
-      const near=searchByName(pool.map(s=>({n:s.n,props:(s.sch||'')+' '+(s.d||''),raw:s})),rawQ);
+      const near=searchByName(pool.map(s=>({n:s.n,al:s.al||'',props:(s.sch||'')+' '+(s.d||''),raw:s})),rawQ);
       if(near.length){rows=near.map(x=>x.e.raw);approx=true;}
     }else if(rows.length){
       const inName=[],other=[];
       for(const s of rows){
-        const nm=foldText(s.n);
+        const nm=foldText(s.n+' '+(s.al||''));
         (tokens.every(t=>nm.includes(t))?inName:other).push(s);
       }
       rows=inName.concat(other);
@@ -6460,7 +6535,7 @@ function renderSpellCatalog(){
       +'<small>'+esc(lvTxt+' · '+s.sch)+'</small>'
       +'<small>'+esc(s.time+' · '+s.rng)+'</small>'
       +(s.d?'<p class="sp-desc">'+esc(s.d)+'</p>':'')
-      +'<div class="sp-tags">'+(s.rit?'<span class="sp-tag">R</span>':'')+(s.conc?'<span class="sp-tag">C</span>':'')+(have?'<span class="sp-tag ok">Já na ficha</span>':'')+'</div></button>';
+      +'<div class="sp-tags">'+(s.rit?'<span class="sp-tag">R</span>':'')+(s.conc?'<span class="sp-tag">C</span>':'')+(BOOKS[s.f]?'<span class="sp-tag">'+BOOKS[s.f][0]+'</span>':'')+(have?'<span class="sp-tag ok">Já na ficha</span>':'')+'</div></button>';
   }).join('');
 }
 function addSpellFromCatalog(s){
@@ -6490,7 +6565,7 @@ function openSpellCatalog(){
   });
 }
 $('spellList').addEventListener('focusin',e=>{
-  if(e.target.classList.contains('f-name'))loadLivro(ok=>{if(ok&&document.activeElement===e.target&&!e.target.value.trim())openNameSug(e.target);});
+  if(e.target.classList.contains('f-name'))bookSug(e.target);
 });
 $('openSpellsBtn').addEventListener('click',openSpellCatalog);
 $('spellCloseBtn').addEventListener('click',()=>closeModal('spellModal'));
