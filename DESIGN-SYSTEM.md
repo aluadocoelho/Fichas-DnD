@@ -199,3 +199,10 @@ Em `<= 999px` ou com `body.dice-open`, `.undo-bar` e `#toastBox` sobem para `bot
 - **Combate (`.dnd-stats`):** grade de 2 colunas `minmax(118px, 36%) minmax(0, 1fr)` com `gap: 0 28px` (em `<= 480px`: `31% minmax(0, 1fr)` e `gap: 0 18px`). O escudo `.stat-ac` ocupa `grid-row: 1 / span 5` com `aspect-ratio: 15/18` e SVG de contorno duplo; os outros 5 atributos ficam ao lado como lista com divisória `--linha-fraca`.
 - **Moedas (`.coins`):** `5` colunas (`3` em `<= 420px`), cada `.coin` redonda (`aspect-ratio: 1; border-radius: 50%;`) com borda dupla metálica.
 - **Menu fixo (`.tabs`):** `position: sticky; top: 0; padding: 6px 0 0; border-bottom: 1px solid var(--linha);` com fundo sólido `--frame` e `html { scroll-padding-top: 72px; }`. No celular (`<= 720px`), as 5 abas ficam todas visíveis em 1 linha, sem rolagem lateral (`overflow: visible; flex: 1 1 auto; flex-direction: column; font-size: 11.5px; min-height: 50px;`, ícones `20px`).
+
+## Mesa de dados
+- Qualquer botão com `data-roll` rola na mesa do RollDDie. A ficha manda a fórmula e o motivo e recebe o registro (contrato em rollddie.com.br/embed-codigo); o jogador não anota mais o resultado à mão.
+- A rolagem entra no registro com o tipo `dado` e um quarto item com os campos separados (`total`, `formula`, `dados`, `dificuldade`, `aproveitamento`...).
+- A CD ou CA só acompanha rolagem de d20, menos iniciativa. O teste contra a morte usa sempre 10.
+- Crítico só existe em ataque; nos outros testes o texto diz "20 natural" ou "1 natural".
+- Rolagem que termina depois de trocar de personagem é descartada, para não cair no registro errado.

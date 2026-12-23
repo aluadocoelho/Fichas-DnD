@@ -831,10 +831,6 @@ body.light .money-top input[type="number"] { color: #8a7a00; }
 .pdf-side .chk { min-height: 40px; display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .pdf-side .chk input { width: 18px; height: 18px; accent-color: var(--accent); }
 /* Resultado do dado, para ir ao caderno */
-.dice-note { display: flex; align-items: center; gap: 8px; padding: 10px 12px 0; font-size: 13px; color: var(--text-2); }
-.dice-note label { flex: 1; }
-:is(body, body.light) .dice-note input { width: 72px; height: 40px; padding: 0 8px; text-align: center; font-size: 16px; }
-.dice-note .s-btn { height: 40px; }
 
 /* BUTTONS */
 button { cursor: pointer; }
@@ -1554,12 +1550,15 @@ label .dice-btn { width: 22px; height: 22px; font-size: 12px; margin-left: 4px; 
 .dice-stage.ready iframe { opacity: 1; }
 .dice-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #aaa; text-align: center; padding: 20px; }
 .dice-stage.ready .dice-loading { display: none; }
+.dice-dc { display: flex; align-items: center; gap: 10px; padding: 0 12px 10px; font-size: 14px; color: var(--text-2); }
+.dice-dc input { width: 104px; }
+.dice-out { margin: 0; padding: 10px 14px 0; font-size: 15px; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
 .dice-foot { padding: 8px 12px 10px; font-size: 11px; color: var(--muted); }
 .dice-foot a { color: inherit; }
 @media (min-width: 1000px) {
   .dice-panel { top: 0; right: 0; bottom: 0; width: 400px; border-width: 0 0 0 1px; transform: translateX(100%); }
   body { transition: padding-right .28s ease; }
-  body.dice-open { padding-right: 412px; }
+  :is(#_, body).dice-open { padding-right: 412px; } /* o painel empurra a ficha em vez de cobrir */
 }
 @media (max-width: 999px) {
   .dice-panel { left: 0; right: 0; bottom: 0; height: min(88vh, 720px); border-radius: 18px 18px 0 0; border-width: 1px 0 0; transform: translateY(100%); padding-bottom: env(safe-area-inset-bottom); }
@@ -2830,6 +2829,7 @@ body.light .c-pp { --metal: #6f7988; } body.light .c-pl { --metal: #66779f; } bo
         <div class="nb-h"><h3>Diário de Registro</h3><small id="logCount"></small></div>
         <ul class="nb-log" id="logList"></ul>
         <div class="nb-foot">
+          <button type="button" class="plain" id="logDice">Só rolagens</button>
           <button type="button" class="plain" id="logClear">Limpar registro</button>
           <button type="button" id="logAdd" title="Anotar algo à mão no registro">+ Anotar</button>
         </div>
@@ -2892,11 +2892,11 @@ body.light .c-pp { --metal: #6f7988; } body.light .c-pl { --metal: #66779f; } bo
     <button type="button" data-f="1d20">1d20</button>
     <button type="button" data-f="1d100">1d100</button>
     <button type="button" data-f="hpDice" id="diceQuickHp" hidden>Dado de vida</button>
-    <button type="button" data-f="spDice" id="diceQuickSp" hidden>Dado de stamina</button>
   </div>
+  <label class="dice-dc"><span>CD ou CA do alvo</span><input type="number" id="diceDC" inputmode="numeric" placeholder="opcional"></label>
   <div class="dice-stage" id="diceStage"><div class="dice-loading">Carregando a mesa…</div></div>
-  <div class="dice-note"><label for="diceResult">Quanto saiu? Anote no registro da ficha.</label><input type="text" id="diceResult" inputmode="numeric" maxlength="20" autocomplete="off"><button type="button" class="s-btn" id="diceNoteBtn">Anotar</button></div>
-  <p class="dice-foot">Arraste o dado na mesa, ou abra o <svg class="ic" viewBox="0 0 24 24" aria-label="engrenagem" role="img"><path d="M18.7 9.5 21.4 10.1V13.9L18.7 14.5 18.6 15 20 17.3 17.3 20 15 18.6 14.5 18.7 13.9 21.4H10.1L9.5 18.7 9 18.6 6.7 20 4 17.3 5.4 15 5.3 14.5 2.6 13.9V10.1L5.3 9.5 5.4 9 4 6.7 6.7 4 9 5.4 9.5 5.3 10.1 2.6H13.9L14.5 5.3 15 5.4 17.3 4 20 6.7 18.6 9z"/><circle cx="12" cy="12" r="3"/></svg> e toque em <b>Rolar</b>. Mesa do <a href="https://rollddie.com.br" target="_blank" rel="noopener">RollDDie</a>; precisa de internet.</p>
+  <p class="dice-out" id="diceOut" role="status" hidden></p>
+  <p class="dice-foot">Toque num modificador, perícia, ataque ou dano para rolar, ou arraste o dado na mesa. O resultado entra no registro da ficha. Mesa do <a href="https://rollddie.com.br" target="_blank" rel="noopener">RollDDie</a>; precisa de internet.</p>
 </aside>
 
 <!-- Lixeira -->
@@ -4630,35 +4630,80 @@ $('removePhotoBtn').addEventListener('click',e=>{
 
 
 /* ===== MESA DE DADOS (RollDDie) ===== */
-// Usa o embed público do RollDDie (rollddie.com.br/embed?d=fórmula). O jogador rola dentro da mesa;
-// o resultado ainda não volta para a ficha. O iframe (~1,4 MB) só é criado na primeira abertura.
-const ROLLDDIE_EMBED='https://rollddie.com.br/embed';
-let diceFrame=null,diceSrc='',diceOpener=null;
+// Embed público do RollDDie, com o contrato de rollddie.com.br/embed-codigo: a ficha manda a fórmula e
+// o motivo, a mesa rola e devolve um registro com campos fixos. O iframe (~1,4 MB) só nasce na primeira abertura.
+const ROLLDDIE_EMBED='https://rollddie.com.br/embed',ROLLDDIE_ORIGIN=new URL(ROLLDDIE_EMBED).origin;
+let diceFrame=null,diceOpener=null,diceReady=false,diceWaiting=null,diceAsk=null;
 // Aceita só a notação do RollDDie (ex.: 1d20+6, 2d6, 4d6kh3); pega a primeira fórmula de um texto como "1d8+2 cortante"
 function cleanFormula(t){
   const m=String(t||'').replace(/\s+/g,'').match(/\d*d\d+(?:(?:kh|kl|dh|dl)\d*|!|r\d*)?(?:[+-](?:\d*d\d+|\d+))*/i);
   return m?m[0].toLowerCase():'';
 }
 const withBonus=(f,n)=>n?f+(n>0?'+':'')+n:f;
+function diceSend(m){if(diceReady)diceFrame.contentWindow.postMessage(m,ROLLDDIE_ORIGIN);else diceWaiting=m;}
+// ref leva o id do personagem: rolagem que termina depois de trocar de ficha não cai no registro errado
+function diceMessage(acao){
+  const a=diceAsk||{},m={para:'rollddie',acao,personagem:$('charName').value.trim(),motivo:a.label||'',ref:String(currentCharId||'')};
+  if(a.f)m.formula=a.f;
+  if(a.label==='Teste contra a morte')m.dificuldade=10; // regra fixa do livro
+  else if(a.label!=='Iniciativa'&&(!a.f||/^1?d20(?!\d)/.test(a.f))&&$('diceDC').value.trim())m.dificuldade=parseInt($('diceDC').value); // iniciativa, dano e dado de vida não têm CD
+  return m;
+}
+function diceNewChar(){diceAsk=null;$('diceDC').value='';$('diceOut').hidden=true;if(diceFrame)diceSend(diceMessage('preparar'));}
+// Sem fórmula, só abre a mesa; com fórmula, abre e rola
 function openDice(formula,label,opener){
-  const f=cleanFormula(formula)||'1d20',p=$('dicePanel'),stage=$('diceStage');
-  $('diceLabel').textContent=label?label+' · '+f:f;
-  const hd=cleanFormula($('hitDie').value),sd='';
+  const f=cleanFormula(formula),p=$('dicePanel'),stage=$('diceStage');
+  const hd=cleanFormula($('hitDie').value);
   $('diceQuickHp').hidden=!hd;$('diceQuickHp').textContent='Dado de vida '+hd;
-  $('diceQuickSp').hidden=!sd;$('diceQuickSp').textContent='Stamina '+sd;
   if(!diceFrame){
     diceFrame=document.createElement('iframe');
     diceFrame.title="Mesa de dados do RollDDie";diceFrame.allow='autoplay';diceFrame.referrerPolicy='no-referrer';
     diceFrame.addEventListener('load',()=>stage.classList.add('ready'));
-    stage.appendChild(diceFrame);
+    diceFrame.src=ROLLDDIE_EMBED+'?d='+encodeURIComponent(f||'1d20');stage.appendChild(diceFrame);
+    if(!f)diceSend(diceMessage('preparar'));
   }
-  const src=ROLLDDIE_EMBED+'?d='+encodeURIComponent(f);
-  if(src!==diceSrc){stage.classList.remove('ready');diceFrame.src=src;diceSrc=src;}
+  if(f){
+    diceAsk={f,label:label||''};$('diceLabel').textContent=label?label+' · '+f:f;$('diceOut').hidden=true;
+    diceSend(diceMessage('rolar'));
+  }
+  if(p.classList.contains('open'))return;
   diceOpener=opener||document.activeElement;
   p.removeAttribute('inert');p.setAttribute('aria-hidden','false');p.classList.add('open');
-  document.body.classList.add('dice-open');placeDock();$('diceFab').setAttribute('aria-expanded','true');
+  document.body.classList.add('dice-open');$('diceFab').setAttribute('aria-expanded','true');placeDock();
   setTimeout(()=>$('diceClose').focus({preventScroll:true}),30);
 }
+// Campos que ficam guardados no registro; o que é nulo ou falso não ocupa espaço
+function diceFields(r){
+  const o={id:r.id,motivo:r.motivo,formula:r.formula,quantidade:r.quantidade,modificador:r.modificador,total:r.total,
+    dados:r.dados.map(d=>({lados:d.lados,valor:d.valor,mantido:d.mantido})),
+    dificuldade:r.dificuldade,sucesso:r.sucesso,margem:r.margem,critico:r.critico,falhaCritica:r.falhaCritica,
+    aproveitamento:r.aproveitamento,chance:r.chance};
+  Object.keys(o).forEach(k=>{if(o[k]==null||o[k]===''||(o[k]===false&&k!=='sucesso'))delete o[k];});
+  return o;
+}
+const pctText=n=>String(n).replace('.',',')+'%';
+function diceText(r){
+  let t=String(r.resumo||r.total);const who=r.personagem||'';
+  if(who&&t.startsWith(who))t=t.slice(who.length).replace(/^[,:]\s*/,'');
+  if(!r.motivo)t='Rolagem: '+t;
+  if(!/^Ataque/.test(r.motivo||''))t=t.replace(', falha crítica',', 1 natural').replace(', crítico',', 20 natural'); // no D&D, crítico é só no ataque
+  if(r.aproveitamento!=null)t+=' · aproveitamento '+pctText(r.aproveitamento);
+  else if(r.chance!=null)t+=' · '+pctText(r.chance)+' de chance de tirar isso ou mais'; // dado que explode não tem máximo
+  return t;
+}
+window.addEventListener('message',e=>{
+  const m=e.data;
+  if(!diceFrame||e.source!==diceFrame.contentWindow||e.origin!==ROLLDDIE_ORIGIN||!m||m.fonte!=='rollddie')return;
+  if(m.tipo==='pronto'){diceReady=true;if(diceWaiting){const w=diceWaiting;diceWaiting=null;diceSend(w);}}
+  else if(m.tipo==='inicio'){$('diceOut').hidden=true;$('diceLabel').textContent=(m.motivo?m.motivo+' · ':'')+m.formula;if(!m.motivo)diceAsk=null;}
+  else if(m.tipo==='erro')showToast('A mesa não entendeu a fórmula '+m.formula);
+  else if(m.tipo==='rolagem'&&Array.isArray(m.dados)){
+    if(m.ref&&m.ref!==String(currentCharId||''))return;
+    const t=diceText(m);$('diceOut').textContent=t;$('diceOut').hidden=false;
+    flushLog();addLog('dado',t,diceFields(m));
+  }
+});
+$('diceDC').addEventListener('change',()=>{if(diceFrame){const m=diceMessage('preparar');delete m.formula;diceSend(m);}});
 function closeDice(){
   const p=$('dicePanel');if(!p.classList.contains('open'))return;
   p.classList.remove('open');p.setAttribute('aria-hidden','true');p.setAttribute('inert','');
@@ -4666,13 +4711,12 @@ function closeDice(){
   if(diceOpener&&document.contains(diceOpener))try{diceOpener.focus({preventScroll:true});}catch(e){}
   diceOpener=null;
 }
-$('diceFab').addEventListener('click',()=>{if($('dicePanel').classList.contains('open'))closeDice();else openDice('1d20','',$('dockBtn'));});
+$('diceFab').addEventListener('click',()=>{if($('dicePanel').classList.contains('open'))closeDice();else openDice('','',$('dockBtn'));});
 $('diceClose').addEventListener('click',closeDice);
 $('diceQuick').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const f=b.dataset.f;
   if(f==='hpDice')openDice($('hitDie').value,'Dado de vida');
-  else if(f==='spDice')openDice($('hitDie').value,'Dado de stamina');
   else openDice(f,'');
 });
 // Arrastar a gaveta para baixo fecha (celular)
@@ -6611,9 +6655,10 @@ function storeLog(){
   unsavedChanges=true;scheduleAutoSave();
   if(!$('notebookModal').hidden)renderLog();
 }
-function addLog(kind,text){
+// Rolagem (tipo 'dado') leva um quarto item com os campos separados, para outra tela ou sistema consultar
+function addLog(kind,text,campos){
   if(viewMode)return null;
-  const row=[Date.now(),kind,text];logRows.push(row);storeLog();return row;
+  const row=[Date.now(),kind,text];if(campos)row.push(campos);logRows.push(row);storeLog();return row;
 }
 function rebaseLog(){clearTimeout(logTimer);logDirty=false;logBase=viewMode?null:getData();}
 function flushLog(){
@@ -6639,38 +6684,22 @@ loadFromData=function(data){
   _loadBeforeLog(data);
   try{logRows=JSON.parse($('logData').value||'[]');}catch(e){logRows=[];}
   logRows=Array.isArray(logRows)?logRows.filter(r=>Array.isArray(r)&&r.length>2):[];
-  logShown=150;logEditing=null;pendingRoll=null;$('nbCampaign').value=$('campaign').value;
+  logShown=150;logEditing=null;setTimeout(diceNewChar,0);$('nbCampaign').value=$('campaign').value;
   rebaseLog();if(!$('notebookModal').hidden)renderNotebook();
 };
-
-/* --- Rolagens: a mesa do RollDDie não devolve o resultado, então o jogador anota o que saiu --- */
-let pendingRoll=null;
-const _openDice=openDice;
-openDice=function(formula,label,opener){
-  _openDice(formula,label,opener);
-  const txt=(label||'Rolagem')+' ('+(cleanFormula(formula)||'1d20')+')';
-  pendingRoll={txt,row:label?addLog('dado','Rolou '+txt):null};
-  $('diceResult').value='';
-};
-function noteRoll(){
-  const v=$('diceResult').value.trim();if(!v||!pendingRoll){$('diceResult').focus();return;}
-  if(pendingRoll.row&&logRows.includes(pendingRoll.row)){pendingRoll.row[2]+=': '+v;pendingRoll.row=null;storeLog();}
-  else addLog('dado','Rolou '+pendingRoll.txt+': '+v); // rolou de novo na mesma mesa
-  $('diceResult').value='';showToast('✓ Anotado no registro: '+v);
-}
-$('diceNoteBtn').addEventListener('click',noteRoll);
-$('diceResult').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();noteRoll();}});
 
 /* --- Lista do registro --- */
 const dayText=t=>new Date(t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
 const hourText=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+let logOnlyDice=false;
 function renderLog(){
-  const ul=$('logList'),n=logRows.length;
-  $('logCount').textContent=n?n+(n===1?' anotação':' anotações'):'';$('logClear').disabled=!n;
-  if(!n){ul.innerHTML='<li class="nb-empty">Nada por aqui ainda. Dano, cura, rolagens, itens e qualquer mudança na ficha aparecem nesta página, com data e hora.</li>';return;}
+  const ul=$('logList'),idx=[];logRows.forEach((r,i)=>{if(!logOnlyDice||r[1]==='dado')idx.push(i);});
+  const n=idx.length;$('logDice').textContent=logOnlyDice?'Ver tudo':'Só rolagens';
+  $('logCount').textContent=n?n+(logOnlyDice?(n===1?' rolagem':' rolagens'):n===1?' anotação':' anotações'):'';$('logClear').disabled=!logRows.length;
+  if(!n){ul.innerHTML=logOnlyDice?'<li class="nb-empty">Nenhuma rolagem ainda. O que cair na mesa de dados aparece aqui, com o resultado e o aproveitamento.</li>':'<li class="nb-empty">Nada por aqui ainda. Dano, cura, rolagens, itens e qualquer mudança na ficha aparecem nesta página, com data e hora.</li>';return;}
   let day='',html='';
-  for(let i=n-1;i>=Math.max(0,n-logShown);i--){
-    const [t,k,x]=logRows[i],d=dayText(t);
+  for(let q=n-1;q>=Math.max(0,n-logShown);q--){
+    const i=idx[q],[t,k,x]=logRows[i],d=dayText(t);
     if(d!==day){day=d;html+='<li class="nb-day">'+esc(d)+'</li>';}
     html+='<li class="nb-row" data-i="'+i+'">'+(k==='nota'?QUILL_ICON:ico(LOG_ICON[k]||'journal'))+'<time>'+hourText(t)+'</time>'
       +(logEditing===logRows[i]?'<textarea class="edit" rows="2" aria-label="Editar anotação">'+esc(x)+'</textarea>'
@@ -6702,7 +6731,8 @@ $('logList').addEventListener('keydown',e=>{
   else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();endLogEdit(false);}
 });
 $('logList').addEventListener('focusout',e=>{if(e.target.classList.contains('edit')&&logEditing&&document.hasFocus())endLogEdit(true);});
-$('logAdd').addEventListener('click',()=>{const r=addLog('nota','');if(!r)return;logEditing=r;renderLog();$('logList').scrollTop=0;});
+$('logDice').addEventListener('click',()=>{logOnlyDice=!logOnlyDice;logShown=150;renderLog();$('logList').scrollTop=0;});
+$('logAdd').addEventListener('click',()=>{logOnlyDice=false;const r=addLog('nota','');if(!r)return;logEditing=r;renderLog();$('logList').scrollTop=0;});
 $('logClear').addEventListener('click',()=>confirmBox('Limpar o registro?','As '+logRows.length+' anotações do registro da ficha saem do caderno. As páginas do diário ficam.','Limpar',()=>{
   const old=logRows,char=currentCharId;logRows=[];storeLog();
   showUndo('Registro limpo',()=>{if(char!==currentCharId)return;logRows=old.concat(logRows);storeLog();});
